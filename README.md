@@ -6,7 +6,7 @@
 [![Next.js 14](https://img.shields.io/badge/Next.js-14.2-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8.svg)](https://tailwindcss.com/)
-[![Pytest Tests](https://img.shields.io/badge/Tests-12%2F12%20Passing-brightgreen.svg)]()
+[![Pytest Tests](https://img.shields.io/badge/Tests-12%2F12%20Passing-brightgreen.svg)](#7-automated-verification--pytest-suite)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)]()
 
 > **The Architectural Axiom:**  
@@ -40,7 +40,7 @@ $$\text{What happened?} \longrightarrow \text{How important is it?} \longrightar
 ### Key Value Propositions
 - **Noise Elimination**: Materiality scoring prevents dashboard fatigue by highlighting only true statistical and business-critical shifts.
 - **Zero Hallucinations**: 100% deterministic mathematical decompositions guarantee exact additive currency reconciliation.
-- **Enterprise Safety**: Explicit Abstention refuses to invent causal claims when data is sparse ($n < 7$) or conflicting ($>5\%$).
+- **Enterprise Safety**: Explicit Abstention refuses to invent causal claims when data is sparse ($n < 7$) or cross-source data conflicts (> 5%).
 - **Action Governance**: Recommendations respect budget caps, deployment windows, approval hierarchies, and multi-tenant RBAC.
 - **Continuous Learning**: Closed-loop tracking measures actual recovery vs predicted impact to calibrate future rankings.
 
@@ -101,30 +101,30 @@ $$\text{What happened?} \longrightarrow \text{How important is it?} \longrightar
 ### 1. Materiality Index Formula
 Filters noise and ranks KPI movements by combining relative delta, bottom-line currency magnitude, and statistical unusualness:
 
-$$\text{Materiality} = \text{Clamp}_{0..1}\left(0.40 \cdot \left|\frac{\Delta \text{KPI}}{\text{Threshold}}\right| + 0.35 \cdot \frac{|\Delta \text{Value}|}{\text{MaxImpact}} + 0.25 \cdot \min\left(\frac{|Z|}{3}, 1\right)\right)$$
+$$\text{Materiality} = \text{Clamp}_{[0,1]}\left(0.40 \cdot \left|\frac{\Delta \text{KPI}}{\text{Threshold}}\right| + 0.35 \cdot \frac{|\Delta \text{Value}|}{\text{MaxImpact}} + 0.25 \cdot \min\left(\frac{|Z|}{3}, 1\right)\right)$$
 
 ### 2. Multiplicative Revenue Driver Decomposition
 Decomposes Net Order Value changes into exact first-order and interaction effects:
 
 $$\Delta \text{Revenue} \approx \Delta T \cdot C_0 \cdot A_0 + T_0 \cdot \Delta C \cdot A_0 + T_0 \cdot C_0 \cdot \Delta A + \text{Interaction Terms}$$
 
-*Where $T = \text{Traffic}$, $C = \text{Conversion Rate}$, $A = \text{Average Order Value (AOV)}$. Attribution sums match reported currency movements 100% additively.*
+Where $T$ = Traffic, $C$ = Conversion Rate, and $A$ = Average Order Value (AOV). Attribution sums match reported currency movements 100% additively.
 
 ### 3. 3-Way Gross Margin Mix Decomposition
 Isolates whether margin compression stems from operational discounts or portfolio mix shifts:
 
-$$\Delta \text{Margin} = \text{Volume Effect} + \text{Rate/Discount Effect} + \text{Product Mix Shift Effect}$$
+$$\Delta \text{Margin} = \text{Volume Effect} + \text{Rate / Discount Effect} + \text{Product Mix Shift Effect}$$
 
 ### 4. 5-Factor Deterministic Confidence Score
 Mathematically assesses evidence reliability:
 
-$$\text{Confidence} = 0.30 \cdot Q_{\text{data}} + 0.25 \cdot S_{\text{stat}} + 0.20 \cdot F_{\text{freshness}} + 0.15 \cdot C_{\text{consistency}} + 0.10 \cdot A_{\text{cross\_source}}$$
+$$\text{Confidence} = 0.30 \cdot Q_{\text{data}} + 0.25 \cdot S_{\text{stat}} + 0.20 \cdot F_{\text{freshness}} + 0.15 \cdot C_{\text{consistency}} + 0.10 \cdot A_{\text{cross-source}}$$
 
 ### 5. Explicit Abstention Guardrail
 KAIROS enforces hard guardrails and produces an **Explicit Abstention Card** refusing causal claims when:
-1. Historical sample size $n < 7$ (Sparse history).
+1. Historical sample size $n < 7$ (sparse history).
 2. Cross-source discrepancy $\Delta_{\text{sources}} > 5\%$.
-3. Computed Confidence $< 65\%$.
+3. Computed confidence score $< 65\%$.
 4. Data quality score $< 70\%$.
 
 ---
@@ -137,7 +137,7 @@ An interactive scenario selector in the top navigation bar allows instant switch
 |---|---|---|
 | **Scenario A: Revenue Decline** | Net Order Value drops from ₹12.4 Cr to ₹10.8 Cr (-12.9% WoW) following Thursday's Mobile Checkout v2.4.1 release. | High Materiality (0.91), Driver Waterfall (Mobile Conv -31%, Paid Search -24%), Correlated Release Event, Suggests Checkout Rollback playbook. |
 | **Scenario B: Margin Compression** | Gross Margin falls from 31.5% to 27.4% (-410 bps MoM). | 3-Way Mix Analysis separates Electronics mix surge (-172 bps), Apparel promo discounting (-139 bps), and Supplier air freight (-98 bps). |
-| **Scenario C: Sparse History & Abstention** | "AI Product Adoption" launched 72h ago (only 3 data points, $n=3$). | **Explicit Abstention Card** (<34% confidence), Refuses to hallucinate causal claims, advises telemetry observation. |
+| **Scenario C: Sparse History & Abstention** | "AI Product Adoption" launched 72h ago (only 3 data points, $n = 3$). | **Explicit Abstention Card** (<34% confidence), refuses to hallucinate causal claims, advises telemetry observation. |
 | **Scenario D: Conflicting Sources** | Sales DB reports ₹10.80 Cr; Finance ERP reports ₹10.50 Cr (₹30L discrepancy, 2.8%). | Reconciliation Engine flags ₹30L batch lag in Evidence DAG, applies confidence penalty. |
 | **Scenario E: RBAC Role Restriction** | Switched between CEO, Marketing Manager, and Regional Manager. | Server-side dataset filtering; Marketing Manager sees campaign ROAS and is blocked from deep financial margin ledgers. |
 
@@ -288,18 +288,15 @@ kairos/
 ## 9. Definition of Done Checklist
 
 - [x] **Executive Overview**: Visualizes Net Order Value, Gross Margin, and CAC with trend indicators.
-- [x] **Materiality Engine**: Ranks movements with $0..1$ Materiality Score (Scenario A $= 0.91$).
-- [x] **Driver Decomposition**: Exact mathematical waterfall breakdown ($Traffic \times Conv \times AOV$) matching totals.
+- [x] **Materiality Engine**: Ranks movements with 0–1 Materiality Score (Scenario A $= 0.91$).
+- [x] **Driver Decomposition**: Exact mathematical waterfall breakdown ($\text{Traffic} \times \text{Conversion Rate} \times \text{AOV}$) matching totals.
 - [x] **3-Way Mix Analysis**: Decomposes margin compression into Volume, Rate, and Mix Shift effects.
 - [x] **Evidence Center**: Interactive 5-step DAG graph, SHA-256 evidence hashes, and 15-minute data freshness.
 - [x] **Reconciliation Panel**: Detects ERP vs Sales DB discrepancy (₹30L, 2.8% batch lag) and penalizes confidence.
 - [x] **5-Factor Confidence Score**: Explicit weighting across data quality, sample size, freshness, consistency, and reconciliation.
-- [x] **Explicit Abstention**: Renders refusal card on sparse data ($n=3$) refusing to fabricate causal claims.
+- [x] **Explicit Abstention**: Renders refusal card on sparse data ($n = 3$) refusing to fabricate causal claims.
 - [x] **Governed Action Center**: Provides bounded playbooks with budget caps, deployment windows, and approval tiers.
 - [x] **Role-Based Access Control**: Dynamically adapts narrative and filters datasets between CEO and Marketing personas.
 - [x] **Continuous Learning Feedback**: Records thumbs up/down and actual recovery to recalibrate future action weights.
 - [x] **Telemetry & Observability**: Real-time latency waterfall (SQL vs Analytics vs AI ms), token counters, and cost calculator.
 - [x] **Automated Tests**: 12/12 pytest unit and integration tests passing.
-
----
-*Built for BusinessIntelligence.ai / Problem Track 3.*
