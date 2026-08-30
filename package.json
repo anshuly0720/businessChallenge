@@ -1,0 +1,14 @@
+{
+  "name": "kairos-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KAIROS — KPI Intelligence-to-Action Engine (BusinessIntelligence.ai / Track 3)",
+  "scripts": {
+    "db:seed": "python db/seed.py",
+    "analytics:dev": "python -m uvicorn apps.analytics.app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "web:dev": "npm.cmd --prefix apps/web run dev",
+    "web:build": "npm.cmd --prefix apps/web run build",
+    "test:analytics": "python -m pytest apps/analytics/tests/test_analytics.py -v",
+    "dev": "echo \"Run start.bat or run analytics and web concurrently\""
+  }
+}
